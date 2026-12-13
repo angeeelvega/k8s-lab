@@ -1,0 +1,26 @@
+# Valores por defecto. Helm los carga siempre.
+# values-dev.yaml y values-prod.yaml pisan solo lo que cambia por entorno.
+fullnameOverride: campus-api
+
+replicaCount: 1
+
+image:
+  repository: ghcr.io/angeeelvega/k8s-lab
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  port: 80
+  targetPort: 3000
+
+env:
+  environment: default
+  logLevel: info
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi

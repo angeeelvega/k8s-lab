@@ -1,0 +1,6 @@
+El servicio {{ include "campus-api.fullname" . }} escucha en el puerto {{ .Values.service.port }}.
+
+Para verlo desde la máquina local:
+
+  kubectl -n <namespace> port-forward svc/{{ include "campus-api.fullname" . }} 8080:{{ .Values.service.port }}
+  curl http://127.0.0.1:8080/health
