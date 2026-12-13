@@ -6,7 +6,7 @@ replicaCount: 1
 
 image:
   repository: ghcr.io/angeeelvega/k8s-lab
-  tag: latest
+  tag: c114812b4d828421922ff35beb310247028409d2
   pullPolicy: IfNotPresent
 
 service:
