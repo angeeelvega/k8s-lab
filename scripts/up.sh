@@ -23,12 +23,13 @@ docker build -t "${IMAGE}" "${ROOT}/app"
 kind load docker-image "${IMAGE}" --name "${CLUSTER}"
 
 kubectl create namespace argocd --dry-run=client -o yaml | kubectl apply -f -
-if ! kubectl get deploy argocd-server -n argocd >/dev/null 2>&1; then
-  kubectl apply -n argocd -f "https://raw.githubusercontent.com/argoproj/argo-cd/${ARGOCD_VERSION}/manifests/install.yaml"
-fi
+# El CRD de ApplicationSet no cabe en la anotación de kubectl apply. Server-side apply sí lo instala.
+kubectl apply --server-side --force-conflicts -n argocd \
+  -f "https://raw.githubusercontent.com/argoproj/argo-cd/${ARGOCD_VERSION}/manifests/install.yaml"
 
 kubectl -n argocd rollout status deploy/argocd-server --timeout=300s
 kubectl -n argocd rollout status deploy/argocd-repo-server --timeout=300s
+kubectl -n argocd rollout status statefulset/argocd-application-controller --timeout=300s
 kubectl wait --for=condition=Established crd/applications.argoproj.io --timeout=180s
 
 kubectl apply -f "${ROOT}/gitops/application-dev.yaml"

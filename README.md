@@ -109,9 +109,8 @@ helm template campus-api charts/campus-api -f charts/campus-api/values-prod.yaml
 `.github/workflows/build-and-publish.yml` corre cuando hay un push a `main` que toca `app/` o el propio workflow.
 
 1. Ejecuta `npm test`.
-2. Publica la imagen en `ghcr.io/angeeelvega/k8s-lab` con el SHA del commit y con `latest`.
-3. Deja el paquete público para que el clúster pueda bajarla.
-4. Escribe ese SHA en `image.tag` dentro de `values.yaml` y hace commit.
+2. Publica la imagen en `ghcr.io/angeeelvega/k8s-lab`, para amd64 y arm64, con el SHA del commit y con `latest`.
+3. Escribe ese SHA en `image.tag` dentro de `values.yaml` y hace commit.
 
 Ese segundo commit no vuelve a disparar el pipeline, porque no toca `app/`. Argo CD ve el tag nuevo y despliega.
 
